@@ -78,6 +78,22 @@ func NoDuplicateArgs(cmd *Command, args []string) error {
 	return nil
 }
 
+// RequireOneOf returns an error unless at least one positional arg is one of
+// the given values. Other args are accepted alongside it.
+func RequireOneOf(values ...string) PositionalArgs {
+	return func(cmd *Command, args []string) error {
+		if len(args) == 0 {
+			return nil
+		}
+		for _, arg := range args {
+			if stringInSlice(arg, values) {
+				return nil
+			}
+		}
+		return fmt.Errorf("requires one of %s as an argument for %q", strings.Join(values, ", "), cmd.CommandPath())
+	}
+}
+
 // ArbitraryArgs never returns an error.
 func ArbitraryArgs(cmd *Command, args []string) error {
 	return nil

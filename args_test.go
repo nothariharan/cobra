@@ -164,6 +164,26 @@ func TestOnlyValidArgs_WithInvalidArgs(t *testing.T) {
 	validOnlyWithInvalidArgs(err, t)
 }
 
+// RequireOneOf
+
+func TestRequireOneOf(t *testing.T) {
+	c := getCommand(RequireOneOf("start", "stop"), false)
+	output, err := executeCommand(c, "web", "stop")
+	expectSuccess(output, err, t)
+}
+
+func TestRequireOneOf_WithoutMatch(t *testing.T) {
+	c := getCommand(RequireOneOf("start", "stop"), false)
+	_, err := executeCommand(c, "web", "restart")
+	if err == nil {
+		t.Fatal("Expected an error")
+	}
+	expected := `requires one of start, stop as an argument for "c"`
+	if got := err.Error(); got != expected {
+		t.Errorf("Expected: %q, got: %q", expected, got)
+	}
+}
+
 // NoDuplicateArgs
 
 func TestNoDuplicateArgs(t *testing.T) {
