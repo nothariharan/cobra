@@ -164,6 +164,25 @@ func TestOnlyValidArgs_WithInvalidArgs(t *testing.T) {
 	validOnlyWithInvalidArgs(err, t)
 }
 
+func TestOnlyValidArgs_SuggestsForTheInvalidArg(t *testing.T) {
+	c := &Command{
+		Use:       "c",
+		Args:      OnlyValidArgs,
+		ValidArgs: []string{"one", "status"},
+		Run:       emptyRun,
+	}
+	c.AddCommand(&Command{Use: "status", Run: emptyRun})
+
+	_, err := executeCommand(c, "one", "stauts")
+	if err == nil {
+		t.Fatal("Expected an error")
+	}
+	expected := "invalid argument \"stauts\" for \"c\"\n\nDid you mean this?\n\tstatus\n"
+	if got := err.Error(); got != expected {
+		t.Errorf("Expected: %q, got: %q", expected, got)
+	}
+}
+
 // NoDuplicateArgs
 
 func TestNoDuplicateArgs(t *testing.T) {
