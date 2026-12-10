@@ -37,10 +37,9 @@ func (c *Command) MarkFlagsRequiredTogether(flagNames ...string) {
 		if f == nil {
 			panic(fmt.Sprintf("Failed to find flag %q and mark it as being required in a flag group", v))
 		}
-		if err := c.Flags().SetAnnotation(v, requiredAsGroupAnnotation, append(f.Annotations[requiredAsGroupAnnotation], strings.Join(flagNames, " "))); err != nil {
-			// Only errs if the flag isn't found.
-			panic(err)
-		}
+		// f is already resolved above; write the annotation directly instead
+		// of making SetAnnotation look the flag up a second time.
+		f.Annotations[requiredAsGroupAnnotation] = append(f.Annotations[requiredAsGroupAnnotation], strings.Join(flagNames, " "))
 	}
 }
 
@@ -53,10 +52,9 @@ func (c *Command) MarkFlagsOneRequired(flagNames ...string) {
 		if f == nil {
 			panic(fmt.Sprintf("Failed to find flag %q and mark it as being in a one-required flag group", v))
 		}
-		if err := c.Flags().SetAnnotation(v, oneRequiredAnnotation, append(f.Annotations[oneRequiredAnnotation], strings.Join(flagNames, " "))); err != nil {
-			// Only errs if the flag isn't found.
-			panic(err)
-		}
+		// f is already resolved above; write the annotation directly instead
+		// of making SetAnnotation look the flag up a second time.
+		f.Annotations[oneRequiredAnnotation] = append(f.Annotations[oneRequiredAnnotation], strings.Join(flagNames, " "))
 	}
 }
 
