@@ -1605,7 +1605,9 @@ func (c *Command) HasSubCommands() bool {
 // IsAvailableCommand determines if a command is available as a non-help command
 // (this includes all non deprecated/hidden commands).
 func (c *Command) IsAvailableCommand() bool {
-	if len(c.Deprecated) != 0 || c.Hidden {
+	// Deprecated commands stay listed so users can still discover them and
+	// read the deprecation message pointing at the replacement.
+	if c.Hidden {
 		return false
 	}
 
