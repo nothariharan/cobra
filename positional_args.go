@@ -96,7 +96,7 @@ func MinimumNArgs(n int) PositionalArgs {
 // MaximumNArgs returns an error if there are more than N args.
 func MaximumNArgs(n int) PositionalArgs {
 	return func(cmd *Command, args []string) error {
-		if len(args) > n {
+		if n > 0 && len(args) > n {
 			return fmt.Errorf("accepts at most %d arg(s), received %d", n, len(args))
 		}
 		return nil
