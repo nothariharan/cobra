@@ -167,6 +167,18 @@ func TestStringInSlice(t *testing.T) {
 			list:     []string{},
 			expected: false,
 		},
+		{
+			name:     "String in nil slice",
+			a:        "apple",
+			list:     nil,
+			expected: false,
+		},
+		{
+			name:     "Match is case-sensitive",
+			a:        "Apple",
+			list:     []string{"apple", "banana"},
+			expected: false,
+		},
 	}
 
 	for _, tt := range tests {
