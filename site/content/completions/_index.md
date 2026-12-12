@@ -614,3 +614,5 @@ The name of the completer block variable is of the form `$__<programName>Complet
 * Similarly, the following completion directives are not supported and will be ignored for `powershell`:
   * `ShellCompDirectiveFilterFileExt` (filtering by file extension)
   * `ShellCompDirectiveFilterDirs` (filtering by directory)
+
+The reference completion scripts are vendored under `third_party/completions` as a git submodule. Run `git submodule update --init` to fetch them.
