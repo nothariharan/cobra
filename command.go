@@ -782,9 +782,15 @@ func (c *Command) findSuggestions(arg string) string {
 	if c.DisableSuggestions {
 		return ""
 	}
+<<<<<<< HEAD
 	if c.SuggestionsMinimumDistance <= 0 {
 		c.SuggestionsMinimumDistance = 2
 	}
+=======
+	if c.SuggestionsMinimumDistance < 0 {
+		c.SuggestionsMinimumDistance = 2
+	}
+>>>>>>> fix/suggestions-min-distance
 	var sb strings.Builder
 	if suggestions := c.SuggestionsFor(arg); len(suggestions) > 0 {
 		sb.WriteString("\n\nDid you mean this?\n")
